@@ -107,6 +107,18 @@ on init
     write /dev/stune/foreground/schedtune.colocate 0
     write /dev/stune/top-app/schedtune.colocate 1
 
+    # CPU weight of the groups under load
+    write /dev/cpuctl/background/cpu.shares 1024
+    write /dev/cpuctl/camera-daemon/cpu.shares 20480
+    write /dev/cpuctl/dex2oat/cpu.shares 512
+    write /dev/cpuctl/foreground/cpu.shares 20480
+    write /dev/cpuctl/foreground_window/cpu.shares 10240
+    write /dev/cpuctl/nnapi-hal/cpu.shares 20480
+    write /dev/cpuctl/rt/cpu.shares 20480
+    write /dev/cpuctl/system/cpu.shares 20480
+    write /dev/cpuctl/system-background/cpu.shares 2048
+    write /dev/cpuctl/top-app/cpu.shares 20480
+
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
     chown system system /sys/devices/platform/soc/${ro.boot.bootdevice}/auto_hibern8
