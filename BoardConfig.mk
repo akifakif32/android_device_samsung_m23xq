@@ -65,6 +65,7 @@ BOARD_KERNEL_CMDLINE := \
     androidboot.memcg=1 \
     androidboot.usbcontroller=a600000.dwc3 \
     cgroup.memory=nokmem,nosocket \
+    cgroup_disable=pressure \
     console=null \
     firmware_class.path=/vendor/firmware_mnt/image \
     loop.max_part=7 \
