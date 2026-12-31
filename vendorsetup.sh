@@ -52,5 +52,6 @@ apply_patch "packages/apps/Launcher3" "../../../$PATCH_DIR/packages/apps/Launche
 apply_patch "packages/apps/Launcher3" "../../../$PATCH_DIR/packages/apps/Launcher3/0003-quickstep-Keep-the-navbar-burn-in-interval-at-least-.patch"
 apply_patch "packages/apps/Launcher3" "../../../$PATCH_DIR/packages/apps/Launcher3/0004-Launcher3-Don-t-restart-when-the-Google-app-toggles-.patch"
 apply_patch "packages/apps/Launcher3" "../../../$PATCH_DIR/packages/apps/Launcher3/0005-quickstep-Don-t-fade-the-gesture-handle-while-the-sh.patch"
+apply_patch "packages/apps/Launcher3" "../../../$PATCH_DIR/packages/apps/Launcher3/0006-quickstep-Use-a-new-transaction-for-each-frame-of-th.patch"
 apply_patch "packages/modules/Bluetooth" "../../../$PATCH_DIR/packages/modules/Bluetooth/0001-Bluetooth-Don-t-drop-connectAudio-while-a-disconnect.patch"
 apply_patch "packages/services/Telecomm" "../../../$PATCH_DIR/packages/services/Telecomm/0001-Telecom-Don-t-disconnect-SCO-when-the-Bluetooth-rout.patch"
