@@ -156,8 +156,6 @@ on late-fs
 
 on post-fs-data
     mkdir /vendor/data/tombstones 0771 system system
-    # Enable WLAN cold boot calibration
-    write /sys/devices/platform/soc/b0000000.qcom,cnss-qca6490/fs_ready 1
 
     # for WIFI MAC address
     mkdir /mnt/vendor/efs/wifi 0775 wifi root
@@ -170,29 +168,11 @@ on early-boot
     start vendor.sensors
 
 on boot
-    write /dev/cpuset/audio-app/cpus 1-2
-
-    # 8250 cpuset
+    # cpuset parameters
     write /dev/cpuset/top-app/cpus 0-7
-    write /dev/cpuset/foreground/cpus 0-2,4-7
-    write /dev/cpuset/background/cpus 0-2
-    write /dev/cpuset/system-background/cpus 0-2
-    write /dev/cpuset/restricted/cpus 0-2
-    write /dev/cpuset/audio-app/cpus 0-3
-
-    # TO-DO: Check necessarity of these chowns.
-    chown root system /dev/cpuset/top-app/cpus
-    chown root system /dev/cpuset/foreground/cpus
-    chown root system /dev/cpuset/background/cpus
-    chown root system /dev/cpuset/system-background/cpus
-    chown root system /dev/cpuset/restricted/cpus
-    chown root system /dev/cpuset/audio-app/cpus
-    chown root system /dev/cpuset/top-app/tasks
-    chown root system /dev/cpuset/foreground/tasks
-    chown root system /dev/cpuset/background/tasks
-    chown root system /dev/cpuset/restricted/tasks
-    chown root system /dev/cpuset/audio-app/tasks
-    chmod 0664 /dev/cpuset/restricted/cpus
+    write /dev/cpuset/foreground/cpus 0-4,6-7
+    write /dev/cpuset/background/cpus 0-3
+    write /dev/cpuset/system-background/cpus 0-3
 
     # Property used by vintf for sku specific manifests
     setprop ro.boot.product.hardware.sku ${ro.boot.hardware.sku}

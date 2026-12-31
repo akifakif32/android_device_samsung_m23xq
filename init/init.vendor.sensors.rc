@@ -30,8 +30,6 @@
 #
 
 on early-boot
-    write /sys/kernel/boot_slpi/boot 1
-
     chown system system /mnt/vendor/persist/sensors
     chown system system /mnt/vendor/persist/sensors/sns.reg
     chown system system /mnt/vendor/persist/sensors/sensors_list.txt
